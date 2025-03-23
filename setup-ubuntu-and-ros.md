@@ -28,8 +28,8 @@ Download UTM: https://mac.getutm.app/
 The following Ubuntu 20.04 ISO must be used: ubuntu-20.04.5-live-server-arm64.iso
 - Link: https://cdimage.ubuntu.com/releases/focal/release/
 
-Follow this tutorial (0:00 - 10:36): https://www.youtube.com/watch?v=JrNS3brSnmA
-_This should provide the steps for downloading UTM, setting up the VM, installing the Ubuntu server, and installing GNOME Desktop. 
+Follow this tutorial (0:00 - 10:36): https://www.youtube.com/watch?v=JrNS3brSnmA  
+This should provide the steps for downloading UTM, setting up the VM, installing the Ubuntu server, and installing GNOME Desktop. 
 
 **Note:** Memory (RAM), CPU cores, storage size can be adjusted depending on your computer. Ask ChatGPT to determine what would work best with your particular MacBook.
 
