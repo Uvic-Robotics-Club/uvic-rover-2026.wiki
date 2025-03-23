@@ -23,8 +23,10 @@ _**Note:** You may need to turn off a setting in your BIOS if you haven't alread
 ![302143220-2874ab7f-0c6a-426a-83e4-63d25d6d5536](https://github.com/user-attachments/assets/0ea71050-1d05-421a-bf94-8c23e33a1377)
 
 ## For MAC Virtual Machine
-Download UTM. Here is the link:
-- https://mac.getutm.app/
+Download UTM: https://mac.getutm.app/
+
+The following Ubuntu 20.04 ISO must be used: ubuntu-20.04.5-live-server-arm64.iso
+- 
 
 
 
