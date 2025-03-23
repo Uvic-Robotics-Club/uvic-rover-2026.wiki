@@ -23,7 +23,10 @@ _**Note:** You may need to turn off a setting in your BIOS if you haven't alread
 ![302143220-2874ab7f-0c6a-426a-83e4-63d25d6d5536](https://github.com/user-attachments/assets/0ea71050-1d05-421a-bf94-8c23e33a1377)
 
 ## For MAC Virtual Machine
-_Fill this out at some point_
+Download UTM. Here is the link:
+- https://mac.getutm.app/
+
+
 
 # ROS Environment
 To work with ROS, first ROS needs to installed on your computer. Secondly, a catkin workspace needs to be created which is required when working with ROS. A catkin workspace is a directory where you organize and build your ROS packages. For more information on catkin_workspaces: https://wiki.ros.org/catkin/workspaces
