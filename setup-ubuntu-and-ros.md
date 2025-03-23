@@ -25,7 +25,7 @@ _**Note:** You may need to turn off a setting in your BIOS if you haven't alread
 ## For MAC Virtual Machine
 Download UTM: https://mac.getutm.app/
 
-The following Ubuntu 20.04 ISO must be used: ubuntu-20.04.5-live-server-arm64.iso
+The following Ubuntu 20.04 ISO must be used: _**ubuntu-20.04.5-live-server-arm64.iso**
 - Link: https://cdimage.ubuntu.com/releases/focal/release/
 
 Follow this tutorial (0:00 - 10:36): https://www.youtube.com/watch?v=JrNS3brSnmA  
