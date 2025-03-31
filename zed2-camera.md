@@ -1,0 +1,4 @@
+- Needs a NVidia GPU to run the ZED2 camera
+    - Meaning that the laptop/computer needs a NVidia GPU
+    - And needs a linux OS (Dual Booting if you have a windows OS)
+- 
