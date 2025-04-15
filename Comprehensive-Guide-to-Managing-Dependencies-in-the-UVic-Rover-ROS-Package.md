@@ -123,7 +123,7 @@ generate_messages(
 2. Rebuild the workspace:
 
 ```bash
-cd ~/catkin_ws_2025
+cd ~/catkin_ws
 catkin_make
 ```
 
