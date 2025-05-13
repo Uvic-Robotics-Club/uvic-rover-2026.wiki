@@ -6,5 +6,5 @@
 - [Managing Dependencies](comprehensive-guide-to-managing-dependencies-in-the-uvic-rover-ros-package)
 
 ### Subsystems
-- [ZED2 Camera](zed2-camera)
+- [ZED2i Camera](zed2i-camera)
 
