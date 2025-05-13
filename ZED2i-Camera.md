@@ -17,12 +17,17 @@ For easier understanding, I have compiled the information from the [StereoLabs w
 
 _Note: These specifications are specifically for ZED SDK v4.x._
 
+# Running ZED2i Camera on Personal Computer
+- Needs a laptop/computer with a NVidia GPU greater than __blank__
+- Needs a Linux OS (You can Dual Boot if you have a windows OS like I did)
+
+## Installation and Setup
+- List the steps to install ZED SDK, CUDA, and ZED-ROS-Wrapper
+
+## Running Scripts
+- List whatever is needed to run the scripts for the ZED2i Camera
+
 # For Additional Background Information
 
 - Refer to wiki page: [CUDA](cuda)
 - Refer to wiki page: [Compatible Computer Systems](compatible-computer-systems)
-
-- Needs a NVidia GPU to run the ZED2 camera
-    - Meaning that the laptop/computer needs a NVidia GPU
-    - And needs a linux OS (Dual Booting if you have a windows OS)
-- 
