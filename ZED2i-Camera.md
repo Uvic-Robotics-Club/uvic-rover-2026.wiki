@@ -19,8 +19,9 @@ _Note: These specifications are specifically for ZED SDK v4.x._
 
 # For Additional Background Information
 
-Refer to wiki page: CUDA
-Refer to wiki page: Compatible Systems
+Refer to wiki page: [CUDA](cuda)
+
+Refer to wiki page: [Compatible Computer Systems](compatible-computer-systems)
 
 - Needs a NVidia GPU to run the ZED2 camera
     - Meaning that the laptop/computer needs a NVidia GPU
