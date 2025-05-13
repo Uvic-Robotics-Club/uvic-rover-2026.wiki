@@ -1,0 +1,28 @@
+# ZED2i Overview
+
+The ZED2i Camera is a stereo camera that provides high definition 3D video and neural depth perception of the environment. It provides the following features:
+- Depth Sensing, Positional Tracking, Object Detection and many more.
+
+For the ZED2i to use the features mentioned above, the [ZED SDK](https://www.stereolabs.com/en-ca/developers) must be installed. This is a library which provides many features to easily build and utilize the ZED2i camera. To determine an appropriate computer system for the ZED2i camera, it must meet the system specifications of the ZED SDK. The image below shows these system specifications found in the [ZED documentation](https://www.stereolabs.com/docs/installation/specifications).
+
+[Insert Image Here]
+
+For easier understanding, I have compiled the information from the [StereoLabs website](https://www.stereolabs.com/en-ca/developers) and the image above to have clearer specifications for the ZED SDK:
+- **OS:** Ubuntu 18.04 (Legacy), 20.04, 22.04 / Windows 10, 11
+- **CUDA:** Version 11.x or 12.x
+- **GPU:** NVIDIA GPU with Compute Capability ≥ 5.0 (Pascal or more recent architecture)
+- **RAM:** 4 GB minimum **(8 GB+ Recommended)**
+- **CPU:** Quad Core or better
+- **USB:** USB 3.0
+
+_Note: These specifications are specifically for ZED SDK v4.x._
+
+# For Additional Background Information
+
+Refer to wiki page: CUDA
+Refer to wiki page: Compatible Systems
+
+- Needs a NVidia GPU to run the ZED2 camera
+    - Meaning that the laptop/computer needs a NVidia GPU
+    - And needs a linux OS (Dual Booting if you have a windows OS)
+- 
