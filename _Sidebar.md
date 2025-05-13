@@ -5,6 +5,6 @@
 ### Workflow Guides
 - [Managing Dependencies](comprehensive-guide-to-managing-dependencies-in-the-uvic-rover-ros-package)
 
-### Navigation
+### Subsystems
 - [ZED2 Camera](zed2-camera)
 
