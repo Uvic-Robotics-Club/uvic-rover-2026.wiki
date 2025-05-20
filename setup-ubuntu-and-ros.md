@@ -33,7 +33,11 @@ This should provide the steps for downloading UTM, setting up the VM, installing
 
 **Note:** Memory (RAM), CPU cores, storage size can be adjusted depending on your computer. Ask ChatGPT to determine what would work best with your particular MacBook.
 
+## For Windows 10 Dual Boot
 
+Follow the step-by-step tutorial of the following youtube video. It is comprehensive and explains all steps clearly.
+
+https://www.youtube.com/watch?v=-iSAyiicyQY
 
 # ROS Environment
 To work with ROS, first ROS needs to installed on your computer. Secondly, a catkin workspace needs to be created which is required when working with ROS. A catkin workspace is a directory where you organize and build your ROS packages. For more information on catkin_workspaces: https://wiki.ros.org/catkin/workspaces
