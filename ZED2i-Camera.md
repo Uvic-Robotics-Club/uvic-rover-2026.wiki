@@ -5,7 +5,7 @@ The ZED2i Camera is a stereo camera that provides high definition 3D video and n
 
 For the ZED2i to use the features mentioned above, the [ZED SDK](https://www.stereolabs.com/en-ca/developers) must be installed. This is a library which provides many features to easily build and utilize the ZED2i camera. To determine an appropriate computer system for the ZED2i camera, it must meet the system specifications of the ZED SDK. The image below shows these system specifications found in the [ZED documentation](https://www.stereolabs.com/docs/installation/specifications).
 
-[Insert Image Here]
+![Screenshot from 2025-04-05 18-03-00](https://github.com/user-attachments/assets/5a76ec46-9d97-498b-9c91-ec8266e836dc)
 
 For easier understanding, I have compiled the information from the [StereoLabs website](https://www.stereolabs.com/en-ca/developers) and the image above to have clearer specifications for the ZED SDK:
 - **OS:** Ubuntu 18.04 (Legacy), 20.04, 22.04 / Windows 10, 11
