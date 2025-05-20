@@ -19,7 +19,7 @@ _Note: These specifications are specifically for ZED SDK v4.x._
 
 # Running ZED2i Camera on Personal Computer
 - Needs a laptop/computer with a NVidia GPU (Prior research must be conducted for compatibility with ZED SDK)
-- Needs a Linux OS (You can Dual Boot if you have a windows OS like I did)
+- Needs a Linux OS (You can Dual Boot if you have a windows OS, refer to [Setup Ubuntu and ROS](setup-ubuntu-and-ros))
 
 ## Installation and Setup
 
