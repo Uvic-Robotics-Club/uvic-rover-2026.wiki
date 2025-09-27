@@ -1,5 +1,6 @@
 # UVic Rover
 ### ROS and Dev Environment
+- [New Member Onboarding](new-member-onboarding)
 - [Setup Ubuntu and ROS](setup-ubuntu-and-ros)
 
 ### Workflow Guides
