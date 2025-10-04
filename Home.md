@@ -1,4 +1,4 @@
-Welcome to the uvic-rover-2025 wiki!
+Welcome to the uvic-rover-2026 wiki!
 
 To navigate the wiki, refer to the sidebar on the right.
 
