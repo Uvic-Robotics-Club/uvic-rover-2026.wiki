@@ -31,7 +31,11 @@ In the image below, ensure that under CUDA 11 (11.1 and newer), ZED SDK for Ubun
 
 The reason that CUDA 11 is selected over CUDA 12 is in part due to the fact that it is less intensive and can run on most recent computers that have a NVidia GPU. When installing the ZED SDK, if CUDA isn't installed, it'll prompt installation for CUDA 11.
 
-Now, the ZED SDK and CUDA should be installed. The final installation needed is the ZED-ROS-Wrapper. The reason the wrapper is needed, is that it comes equipped with ROS packages integrated with the ZED camera. Follow these terminal commands:
+Now, the ZED SDK and CUDA should be installed. The final installation needed is the ZED-ROS-Wrapper. The reason the wrapper is needed, is that it comes equipped with ROS packages integrated with the ZED camera. 
+
+_Note: Make sure the zed-ros-wrapper is inside the src folder but outside of the uvic_rover repository._
+
+Follow these terminal commands:
 
 ```
 cd ~/catkin_ws/src
