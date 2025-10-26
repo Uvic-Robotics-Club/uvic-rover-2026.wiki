@@ -9,7 +9,7 @@
 ## Table of Contents
 
 ### 1. Introduction
-- [1.1 Purpose](Software-Requirements/Introduction)
+- [1.1 Purpose](Software-Requirements/Introduction.md#11-purpose)
 - [1.2 Background](Software-Requirements/Introduction.md#12-background)
 - [1.3 System Overview](Software-Requirements/Introduction.md#13-system-overview)
 - [1.4 Glossary and Acronyms](Software-Requirements/Introduction.md#14-glossary-and-acronyms)
