@@ -37,7 +37,7 @@
 - [Autonomous System](Software-Requirements-Autonomous-System)
 - [User Interface (Base Station)](Software-Requirements-User-Interface)
 
-### 4–10. Supporting Sections
+### 4–10. Supporting Sections (sections which might be filled in later)
 - [4. External Interfaces](Software-Requirements-External-Interfaces)
 - [5. System Architecture and Technology Stack](Software-Requirements-System-Architecture-and-Tech-Stack)
 - [6. Hazard Analysis and Safety Requirements](Software-Requirements-Hazard-Analysis-and-Safety)
