@@ -33,6 +33,11 @@ This should provide the steps for downloading UTM, setting up the VM, installing
 
 **Note:** Memory (RAM), CPU cores, storage size can be adjusted depending on your computer. Ask ChatGPT to determine what would work best with your particular MacBook.
 
+## For Ubuntu + ROS Docker Container
+The following wiki page goes into detail about Dockers, what they are, and how to setup the Docker Container and Visual Studio Dev Containers for a seamless work environment on Linux, Windows, and Mac.
+
+- [Docker Container](docker-container)
+
 ## For Windows 10 Dual Boot
 
 Follow the step-by-step tutorial of the following youtube video. It is comprehensive and explains all steps clearly.
