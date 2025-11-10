@@ -2,6 +2,8 @@
 
 The following steps build a docker container, sets up graphics (e.g., rviz) and utilizes devcontainers in VSCode for easy development.
 
+**It is important that you clone the repository for this on your computer.**
+
 ## 1. Download Docker
 
 Firstly, Docker needs to be downloaded to build any docker containers. This is vital for running the Dockerfile found in this repository. The steps are different for each OS.
@@ -14,7 +16,31 @@ Firstly, Docker needs to be downloaded to build any docker containers. This is v
 
 ## 2. Build the Docker Container
 
-## 3. Graphics in Docker
+Building the docker image is simple. First, in your terminal, make sure you are in the directory with the Dockerfile. Then run the following command:
+
+```
+docker build -t {name_for_the_image} .
+```
+
+## 3. Running the Docker Container
+
+Running the docker image creates a docker container. Now many flags and parameters can be set to give more access to your docker container depending on your needs. The simplest way to run a docker image is:
+
+```
+docker run -it --user ros {image_name}
+```
+
+The `-it` flag stands for _interactive terminal_ which automatically remote connects you to the docker container. And the `--user` flag is how you connect with the _ros_ user (that is created in the Dockerfile).
+
+But for a more robust connection, run the following command:
+
+```
+docker run -it --user ros --network=host --ipc=host {image_name}
+```
+
+The additional flags just make sure your docker container is connected to the network your host machine is connected to.
+
+## 4. Graphics in Docker
 
 Since Docker relies on the command line (terminal) to run applications. It doesn't natively support GUI applications (e.g., rviz). This means additional steps need to be done to enable GUI forwarding from the docker container to the host machine to utilize it's DISPLAY environment to run GUI applications. The steps are different for each OS.
 
@@ -63,11 +89,7 @@ Similar to Windows, this requires a bit more work. An X server needs to be insta
 3. Run the container with display access
 ```
 xhost + 127.0.0.1
-```
-```
 docker run -it -e DISPLAY=host.docker.internal:0.0 {image_name}
 ```
-
-## 4. Running the Docker Container
 
 ## 5. DevContainers in VS Code
