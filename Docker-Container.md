@@ -1,16 +1,10 @@
-# Steps to build a Docker Container
+# Steps to setup a development container
 
-## Download Docker
+The following steps build a docker container, sets up graphics (e.g., rviz) and utilizes devcontainers in VSCode for easy development.
 
-### Linux
+## 1. Download Docker
 
-### Windows
-
-### MAC
-
-## Build the Docker Container
-
-## Graphics in Docker
+Firstly, Docker needs to be downloaded to build any docker containers. This is vital for running the Dockerfile found in this repository. The steps are different for each OS.
 
 ### Linux
 
@@ -18,6 +12,62 @@
 
 ### MAC
 
-# Running the Docker Container
+## 2. Build the Docker Container
 
-# DevContainers in VS Code
+## 3. Graphics in Docker
+
+Since Docker relies on the command line (terminal) to run applications. It doesn't natively support GUI applications (e.g., rviz). This means additional steps need to be done to enable GUI forwarding from the docker container to the host machine to utilize it's DISPLAY environment to run GUI applications. The steps are different for each OS.
+
+### Linux
+
+1. Allow Docker to access your X server by running the following line in your terminal.
+```
+xhost +local:docker
+```
+
+2. Run the container with display access
+```
+docker run -it -e DISPLAY=$DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix {image_name}
+```
+
+### Windows
+
+Compared to Linux, this requires a bit more work. Since Docker needs an X server, you need to install one on your computer to enable GUI forwarding.
+
+1. Install an X Server
+    - [VcXsrv](https://sourceforge.net/projects/vcxsrv/)
+
+2. Start XLaunch and have the settings on the following images
+<img width="500" height="450" alt="image" src="https://github.com/user-attachments/assets/d2ee5bdf-43fc-45bd-86b0-21783d05cc8e" />
+<img width="500" height="450" alt="image" src="https://github.com/user-attachments/assets/34971a33-67b5-492a-b757-d83834e779f0" />
+<img width="500" height="450" alt="image" src="https://github.com/user-attachments/assets/94448ffb-a183-4106-9006-d019f0265c34" />
+
+3. Click finish, which starts the XServer
+
+4. Run the container with display access
+```
+docker run -it -e DISPLAY=host.docker.internal:0.0 {image_name}
+```
+
+**_NOTE: Shut off XServer once you are done with your session. Turn it on before running the docker container._**
+
+### MAC
+
+Similar to Windows, this requires a bit more work. An X server needs to be installed on your computer to enable GUI forwarding. _(I don't have a MAC so this hasn't been tested)_
+
+1. Install an X Server
+    - [XQuartz](https://www.xquartz.org/)
+
+2. Start the XServer _(add images if anyone with a MAC attempts this)_
+
+3. Run the container with display access
+```
+xhost + 127.0.0.1
+```
+```
+docker run -it -e DISPLAY=host.docker.internal:0.0 {image_name}
+```
+
+## 4. Running the Docker Container
+
+## 5. DevContainers in VS Code
