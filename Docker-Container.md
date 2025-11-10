@@ -1,26 +1,26 @@
 # Steps to setup a development container
 
-The following steps build a docker container, sets up graphics (e.g., rviz) and utilizes devcontainers in VSCode for easy development.
+The following steps explain how to build a Docker container, enable graphics support (e.g., rviz) and set up DevContainers in VSCode for an easier development workflow.
 
-**It is important that you clone the repository for this on your computer.**
+**Note: Make sure you have cloned this repository onto your computer before proceeding.**
 
-## 1. Download Docker
+## 1. Install Docker
 
-Firstly, Docker needs to be downloaded to build any docker containers. This is vital for running the Dockerfile found in this repository. 
+Docker must be installed to build and run containers. This is vital for running the Dockerfile found in this repository. 
 
-For installing Docker, many download Docker Desktop. Basically this installs Docker alongside a GUI application that shows you all docker images and docker containers you have built. It is an organizational and management tool.
-
-The steps to install Docker are different for each OS.
+Most users install Docker Desktop, which comes with a graphical interface to manage images and containers which is helpful for visualization and troubleshooting.
 
 ### Linux
 
-The steps are a little more involved for Linux. Follow the official documentation (or any online resources) to get Docker Desktop (or just Docker) installed.
+Installing Docker on Linux requires a few extra steps. Follow the official documentation (or any online resources) for your distribution.
 
 Docker Documentation for Linux: [Docker Desktop Linux](https://docs.docker.com/desktop/setup/install/linux/)
 
 ### Windows
 
 To install Docker: [Docker Desktop Windows](https://docs.docker.com/desktop/setup/install/windows-install/)
+
+Make sure **WSL2** is installed and enabled when prompted during setup.
 
 ### MAC
 
@@ -30,33 +30,40 @@ To install Docker: [Docker Desktop MAC](https://docs.docker.com/desktop/setup/in
 
 ## 2. Build the Docker Container
 
-Building the docker image is simple. First, in your terminal, make sure you are in the directory with the Dockerfile. Then run the following command:
+Once Docker is installed, open a terminal and navigate to the directory containing the Dockerfile. Then build the image using:
 
 ```
-docker build -t {name_for_the_image} .
+docker build -t <name_for_the_image> .
 ```
+
+For example, `<image_name>` can be `uvic_rover`.
+
+This creates a Docker image with all the dependencies defined in the Dockerfile that you can see in Docker Desktop.
+
+<img width="1000" height="560" alt="image" src="https://github.com/user-attachments/assets/64cdfff0-4923-4298-ae51-7853341c7886" />
 
 ## 3. Running the Docker Container
 
-Running the docker image creates a docker container. Now many flags and parameters can be set to give more access to your docker container depending on your needs. The simplest way to run a docker image is:
+Running the image starts a container which is a live environment based on your image.
 
+**Basic Run Command:**
 ```
-docker run -it --user ros {image_name}
+docker run -it --user ros <image_name>
 ```
+- `-it` -- Interactive terminal (lets you access the container's shell)
+- `--user ros` -- Connects as the user `ros` created in the Dockerfile.
 
-The `-it` flag stands for _interactive terminal_ which automatically remote connects you to the docker container. And the `--user` flag is how you connect with the _ros_ user (that is created in the Dockerfile).
-
-But for a more robust connection, run the following command:
-
+**Recommended Run Command (with network access):**
 ```
-docker run -it --user ros --network=host --ipc=host {image_name}
+docker run -it --user ros --network=host --ipc=host <image_name>
 ```
-
-The additional flags just make sure your docker container is connected to the network your host machine is connected to.
+The `--network=host` and `--ipc=host` flags allow your container to communicate with the host system.
 
 ## 4. Graphics in Docker
 
-Since Docker relies on the command line (terminal) to run applications. It doesn't natively support GUI applications (e.g., rviz). This means additional steps need to be done to enable GUI forwarding from the docker container to the host machine to utilize it's DISPLAY environment to run GUI applications. The steps are different for each OS.
+By default, Docker containers don’t support GUI applications. To enable graphical programs like RViz, we need to forward the host’s X server (the system responsible for display rendering) to the container.
+
+The setup differs slightly by operating system.
 
 ### Linux
 
@@ -67,12 +74,12 @@ xhost +local:docker
 
 2. Run the container with display access
 ```
-docker run -it -e DISPLAY=$DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix {image_name}
+docker run -it -e DISPLAY=$DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix <image_name>
 ```
 
 ### Windows
 
-Compared to Linux, this requires a bit more work. Since Docker needs an X server, you need to install one on your computer to enable GUI forwarding.
+On Windows, you’ll need an external X server since Docker containers can’t directly access the Windows display.
 
 1. Install an X Server
     - [VcXsrv](https://sourceforge.net/projects/vcxsrv/)
@@ -86,14 +93,14 @@ Compared to Linux, this requires a bit more work. Since Docker needs an X server
 
 4. Run the container with display access
 ```
-docker run -it -e DISPLAY=host.docker.internal:0.0 {image_name}
+docker run -it -e DISPLAY=host.docker.internal:0.0 <image_name>
 ```
 
-**_NOTE: Shut off XServer once you are done with your session. Turn it on before running the docker container._**
+**_NOTE: Close XServer when you’re done with your session. Remember to reopen it before running GUI apps again._**
 
 ### MAC
 
-Similar to Windows, this requires a bit more work. An X server needs to be installed on your computer to enable GUI forwarding. _(I don't have a MAC so this hasn't been tested)_
+MAC also requires an external X server. _(I don't have a MAC so this hasn't been tested)_
 
 1. Install an X Server
     - [XQuartz](https://www.xquartz.org/)
@@ -103,7 +110,7 @@ Similar to Windows, this requires a bit more work. An X server needs to be insta
 3. Run the container with display access
 ```
 xhost + 127.0.0.1
-docker run -it -e DISPLAY=host.docker.internal:0.0 {image_name}
+docker run -it -e DISPLAY=host.docker.internal:0.0 <image_name>
 ```
 
 ## 5. DevContainers in VS Code
