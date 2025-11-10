@@ -1,18 +1,23 @@
 # What is Docker?
-Docker is a platform designed to make it easier to develop, deploy and run applications using containers. Containers package up an application with all the parts required (such as libraries and dependencies) and then ship it as one package. This ensures that the application runs reliably across various computing environments (different OS’s, microcontrollers, and the cloud).
+Docker is a platform designed to simplify the process of developing, deploying, and running applications using containers. Containers package an application together with all its dependencies (such as libraries, tools, and configuration files) into a single portable unit. This ensures the application runs reliably across different environments — whether on various operating systems, hardware architectures, or in the cloud.
 
-The key difference between VMs and dockers is that dockers share the Host's kernel (a software component that controls everything in the OS) while VMs use the kernel of the OS image. So basically VMs are more computationally heavy as opposed to dockers.
+The key difference between virtual machines (VMs) and Docker containers is that containers share the host system’s kernel (the core part of the OS that manages system resources), while VMs each run their own full operating system and kernel. As a result, VMs are generally more resource-intensive, while containers are lightweight and faster to start.
 
 # How does Docker work? (In our context)
-To create a docker container, which is a running package containing all our dependencies needed for our use case, we need a Dockerfile. A Dockerfile essentially uses an existing docker image (for example, a docker image for Ubuntu 20.04) and then adds additional dependencies and libraries for the final docker image that we need to for our application.
+To create a Docker container (a running instance of a pre-built environment), we use a Dockerfile.
+A Dockerfile defines the step-by-step instructions to build a Docker image, starting from a base image (e.g., Ubuntu 20.04) and adding all the dependencies and configurations needed for our application.
 
-So in other words, the Dockerfile in this repo uses the Ubuntu 20.04 docker image, goes step-by-step through the key installations we want on our Ubuntu image, then installs ROS noetic (and other ROS dependencies) and finally runs a command for sourcing our ROS workspace. This ensures that when we build our docker image, everything is installed in the package. And then when we run the docker image, it has sourced our ROS workspace so that we can go into the docker image (terminal), run `roscore` and it won't through any issues.
+In this repository, the Dockerfile starts with the Ubuntu 20.04 base image, installs all required tools and dependencies, and then sets up ROS Noetic (along with related ROS packages). Finally, it sources our ROS workspace so that when the container is launched, everything is ready to use. For example, after running the container, you can open its terminal and run `roscore` without any additional setup.
 
-Key terminology: A docker container is a running docker image. We create a docker image (by building a Dockerfile). And then we can treat the docker container as a VM, by remote connecting to the container's terminal. 
+**Key terminology:**
+- Docker image: A blueprint or snapshot of an environment.
+- Docker container: A running instance of that image (similar to a lightweight VM).
+- Dockerfile: A script that defines how the Docker image is built.
 
 # Why use Docker?
-As mentioned above, a docker container is less computation heavy as opposed to a VM. This means that once a docker container is setup, it is easier to manage in terms of performance, memory, and backing up work. Additionally, it allows for:
-- Running incompatible software/OS that isn't possible on your current computer setup
-- Standardizing build/test environment to avoid any minor issues related to dependencies
-- Standardizing dev environment to again, avoid any minor issues related to dependencies
-- Simplifying deployment for when we want to push our system onto the Rover computer
+Because containers are lightweight compared to VMs, they’re more efficient in terms of CPU, memory, and storage usage. Once set up, they’re also easier to reproduce, share, and deploy.
+In our project, Docker provides several advantages:
+- Compatibility: Run software or OS versions that might not be natively supported on your host machine.
+- Consistency: Standardize the build, test, and development environments to prevent dependency-related issues.
+- Portability: Easily move the same environment between different computers or to the rover’s onboard system.
+- Deployment: Simplify the process of pushing our system onto the rover by ensuring all dependencies are pre-installed and configured.
