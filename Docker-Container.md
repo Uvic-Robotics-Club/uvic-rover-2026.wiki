@@ -6,13 +6,27 @@ The following steps build a docker container, sets up graphics (e.g., rviz) and 
 
 ## 1. Download Docker
 
-Firstly, Docker needs to be downloaded to build any docker containers. This is vital for running the Dockerfile found in this repository. The steps are different for each OS.
+Firstly, Docker needs to be downloaded to build any docker containers. This is vital for running the Dockerfile found in this repository. 
+
+For installing Docker, many download Docker Desktop. Basically this installs Docker alongside a GUI application that shows you all docker images and docker containers you have built. It is an organizational and management tool.
+
+The steps to install Docker are different for each OS.
 
 ### Linux
 
+The steps are a little more involved for Linux. Follow the official documentation (or any online resources) to get Docker Desktop (or just Docker) installed.
+
+Docker Documentation for Linux: [Docker Desktop Linux](https://docs.docker.com/desktop/setup/install/linux/)
+
 ### Windows
 
+To install Docker: [Docker Desktop Windows](https://docs.docker.com/desktop/setup/install/windows-install/)
+
 ### MAC
+
+To install Docker: [Docker Desktop MAC](https://docs.docker.com/desktop/setup/install/mac-install/)
+
+**_NOTE: I do not have a MAC, any MAC users that attempt this, please document any significant information._**
 
 ## 2. Build the Docker Container
 
