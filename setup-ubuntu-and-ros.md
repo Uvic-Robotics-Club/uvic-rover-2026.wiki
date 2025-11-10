@@ -10,12 +10,12 @@ However there are other options shown below:
 
 It is strongly recommended to run **Ubuntu on a virtual machine** or **Ubuntu with docker container** if you are not comfortable doing a Linux partition. Ubuntu in WSL is not recommended due to the inability to interface with USB ports and no available GUIs (that we know of).
 
-#### IMPORTANT
-If you run a **docker container**, then you don't need to setup ROS. The docker container comes with the ROS environment setup so the following information is not relevant.
-
 ## Ubuntu Setup
 The following page goes over the different ways of setting up an Ubuntu environment (virtual machine, docker, dual booting):
 [Ubuntu Setup](ubuntu-setup)
+
+#### IMPORTANT
+If you run a **docker container**, then you don't need to setup ROS. The docker container comes with the ROS environment setup so the following information is not relevant.
 
 # ROS Environment
 To work with ROS, first ROS needs to installed on your computer (within the Ubuntu Environment). Secondly, a catkin workspace needs to be created which is required when working with ROS. A catkin workspace is a directory where you organize and build your ROS packages. For more information on catkin_workspaces, refer to: https://wiki.ros.org/catkin/workspaces
