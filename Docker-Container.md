@@ -4,6 +4,8 @@ The following steps explain how to build a Docker container, enable graphics sup
 
 **Note: Make sure you have cloned this repository onto your computer before proceeding.**
 
+For additional information, I found this youtube playlist VERY helpful: https://www.youtube.com/watch?v=XcJzOYe3E6M&list=PLunhqkrRNRhaqt0UfFxxC_oj7jscss2qe
+
 ## 1. Install Docker
 
 Docker must be installed to build and run containers. This is vital for running the Dockerfile found in this repository. 
@@ -38,7 +40,7 @@ docker build -t <name_for_the_image> .
 
 For example, `<image_name>` can be `uvic_rover`.
 
-This creates a Docker image with all the dependencies defined in the Dockerfile that you can see in Docker Desktop.
+This creates a Docker image with all the dependencies defined in the Dockerfile that you can see in Docker Desktop. The build time make take ~20 minutes.
 
 <img width="1000" height="560" alt="image" src="https://github.com/user-attachments/assets/64cdfff0-4923-4298-ae51-7853341c7886" />
 
@@ -114,3 +116,91 @@ docker run -it -e DISPLAY=host.docker.internal:0.0 <image_name>
 ```
 
 ## 5. DevContainers in VS Code
+
+Dev Containers provide a seamless development workflow by allowing VS Code to automatically build, open, and connect to a Docker container as your development environment.
+
+_NOTE: This repository is configured for ROS Noetic on Ubuntu 20.04. Since most host systems (Windows, MAC, etc.) don't natively support that environment, DevContainers are the easiest way to ensure everything works as expected._
+
+### Without DevContainers
+Normally, without Dev Containers, you would:
+1. Work on your code locally on your computer (outside Docker).
+2. When ready to test, manually run your Docker image and mount your repository into the container like so:
+```
+docker run -it -v /path/to/your/repo:/home/ros/your_repo <image_name>
+```
+This mounts your local repository folder into the Docker container so that changes you make are visible inside the container.
+
+However, this workflow is clunky — it requires you to manually mount volumes, re-run the container whenever you rebuild, and switch between environments to edit and test your code. You could create a shared folder for easier access, but even that approach is not ideal for active development.
+
+### With DevContainers
+Dev Containers streamline all of this by integrating directly with Docker and VS Code. Here’s what happens behind the scenes:
+1. VS Code uses the `.devcontainer/devcontainer.json` file to build your Docker image using the provided `Dockerfile`.
+2. It then launches a container from that image and automatically mounts your repository inside it.
+3. You are seamlessly connected to the container through VS Code which allows:
+    - Edit code in your repository
+    - Access the terminal directly inside the container
+    - Run and test ROS commands (roscore, rosrun, etc.) without leaving VS Code
+
+This creates a consistent, reproducible development environment that matches the rover’s setup without needing to manually manage container mounts or dependency issues.
+
+### Steps to run DevContainers
+
+1. First get the Remote Development Extension
+<img width="500" height="400" alt="image" src="https://github.com/user-attachments/assets/14c688cb-b0d1-4a90-93bf-c982dd9d6b37" />
+
+2. Make sure you have this folder path from the root of the directory
+    - `.devcontainer/devcontainer.json`
+
+<img width="500" height="500" alt="image" src="https://github.com/user-attachments/assets/9942b129-743e-45bd-9fd7-b73b509c97ad" />
+
+3. Make sure the devcontainer.json file is the following:
+
+```
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the
+// README at: https://github.com/devcontainers/templates/tree/main/src/docker-existing-dockerfile
+{
+	"name": "ROS Noetic Dev Container",
+	"build": {
+		"context": "..",
+		"dockerfile": "../Dockerfile"
+	},
+	"workspaceFolder": "/catkin_ws/src/${localWorkspaceFolderBasename}",
+	"remoteUser": "ros",
+	"mounts": [
+		"source=${localWorkspaceFolder},target=/catkin_ws/src/${localWorkspaceFolderBasename},type=bind,consistency=cached"
+	],
+	"runArgs": [
+		"--network=host",
+		"--env", "DISPLAY=host.docker.internal:0.0",
+		"--env", "QT_X11_NO_MITSHM=1",
+		"--volume", "/tmp/.X11-unix:/tmp/.X11-unix:rw"
+	],
+	"postCreateCommand": "sudo rosdep update",
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"ms-iot.vscode-ros",
+				"ms-vscode.cpptools",
+				"ms-python.python",
+				"ms-python.vscode-pylance"
+			]
+		}
+	}
+}
+```
+
+**_NOTE: The following lines may be different for each OS (this snippet is for Windows)_**
+
+```
+"--network=host",
+"--env", "DISPLAY=host.docker.internal:0.0",
+"--env", "QT_X11_NO_MITSHM=1",
+"--volume", "/tmp/.X11-unix:/tmp/.X11-unix:rw"
+```
+
+4. Then select from the bottom bar in VSCode,
+<img width="915" height="82" alt="image" src="https://github.com/user-attachments/assets/298adbbe-c16a-419c-91bb-556fa14cd16b" />
+
+5. Select 'Reopen in container', then 'From Dockerfile' and click 'ok'
+
+This should open the repository in the Docker container, a working Ubuntu + ROS environment for you to develop in.
