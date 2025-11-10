@@ -1,8 +1,3 @@
-# ROS Environment
-To work with ROS, first ROS needs to installed on your computer. Secondly, a catkin workspace needs to be created which is required when working with ROS. A catkin workspace is a directory where you organize and build your ROS packages. For more information on catkin_workspaces: https://wiki.ros.org/catkin/workspaces
-
-It is important to note that this GitHub repo is essentially a ROS package. This means that every person will have their own personal catkin workspace setup where they will clone this repo into their workspace.
-
 ## Install ROS
 This is the recommended way to install ROS. Copy the code snippet below into your terminal for full installation. Refer to the webpage below for details on installation:
 - https://wiki.ros.org/ROS/Installation
