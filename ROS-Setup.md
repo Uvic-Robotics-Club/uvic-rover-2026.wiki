@@ -1,4 +1,4 @@
-## Install ROS
+# Install ROS
 This is the recommended way to install ROS. Copy the code snippet below into your terminal for full installation. Refer to the webpage below for details on installation:
 - https://wiki.ros.org/ROS/Installation
 ```
@@ -9,7 +9,7 @@ sudo apt update -y
 sudo apt install build-essential
 sudo apt install ros-noetic-desktop python3-catkin-tools python3-rosdep -y
 ```
-## Setup Catkin Workspace and Clone Repo
+# Setup Catkin Workspace and Clone Repo
 First in your home directory, create a directory called "catkin_ws" The directory doesn't necessarily have to be called "catkin_ws".
 ```
 mkdir -p ~/catkin_ws/src
