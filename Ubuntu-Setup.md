@@ -28,11 +28,10 @@ This should provide the steps for downloading UTM, setting up the VM, installing
 
 # For Ubuntu Docker Container
 
-**Explain Docker Here**
+For an explanation of docker, refer to: [Docker](docker)
 
-The following wiki page goes into detail about how to setup the Docker Container and Visual Studio Dev Containers for a seamless work environment on Linux, Windows, and Mac.
-
-[Docker Container](docker-container)
+Otherwise, the following page goes into detail about how to setup the Docker Container and Visual Studio Dev Containers for a seamless work environment on Linux, Windows, and Mac.
+- [Docker Container](docker-container)
 
 # For Windows 10 Dual Boot
 
