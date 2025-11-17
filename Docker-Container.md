@@ -32,32 +32,32 @@ To install Docker: [Docker Desktop MAC](https://docs.docker.com/desktop/setup/in
 
 ## 2. Build the Docker Container
 
-Once Docker is installed, open a terminal and navigate to the directory containing the Dockerfile. Then build the image using:
+Once Docker is installed, open a terminal and navigate to the directory containing the Dockerfile. It is important to note that the Dockerfile has multi-staging which means that different images can be created depending on which 'section' you want to excute to build. For development, build the image using:
 
 ```
-docker build -t <name_for_the_image> .
+docker build -t <image_name>:dev --target dev .
 ```
 
 For example, `<image_name>` can be `uvic_rover`.
 
-This creates a Docker image with all the dependencies defined in the Dockerfile that you can see in Docker Desktop. The build time make take ~20 minutes.
+This creates a Docker image with all the dependencies defined in the Dockerfile that you can see in Docker Desktop. The build time may take ~20 minutes.
 
 <img width="1000" height="560" alt="image" src="https://github.com/user-attachments/assets/64cdfff0-4923-4298-ae51-7853341c7886" />
 
 ## 3. Running the Docker Container
 
-Running the image starts a container which is a live environment based on your image.
+Running the image starts a container which is a live environment based on your image. Since we are creating an image based on a specific 'stage' in the Dockerfile, make sure `:dev` is included at the end of the `<image_name>`.
 
 **Basic Run Command:**
 ```
-docker run -it --user ros <image_name>
+docker run -it --user ros <image_name>:dev
 ```
 - `-it` -- Interactive terminal (lets you access the container's shell)
 - `--user ros` -- Connects as the user `ros` created in the Dockerfile.
 
 **Recommended Run Command (with network access):**
 ```
-docker run -it --user ros --network=host --ipc=host <image_name>
+docker run -it --user ros --network=host --ipc=host <image_name>:dev
 ```
 The `--network=host` and `--ipc=host` flags allow your container to communicate with the host system.
 
@@ -76,7 +76,7 @@ xhost +local:docker
 
 2. Run the container with display access
 ```
-docker run -it -e DISPLAY=$DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix <image_name>
+docker run -it -e DISPLAY=$DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix <image_name>:dev
 ```
 
 ### Windows
@@ -95,7 +95,7 @@ On Windows, you’ll need an external X server since Docker containers can’t d
 
 4. Run the container with display access
 ```
-docker run -it -e DISPLAY=host.docker.internal:0.0 <image_name>
+docker run -it -e DISPLAY=host.docker.internal:0.0 <image_name>:dev
 ```
 
 **_NOTE: Close XServer when you’re done with your session. Remember to reopen it before running GUI apps again._**
@@ -112,7 +112,7 @@ MAC also requires an external X server. _(I don't have a MAC so this hasn't been
 3. Run the container with display access
 ```
 xhost + 127.0.0.1
-docker run -it -e DISPLAY=host.docker.internal:0.0 <image_name>
+docker run -it -e DISPLAY=host.docker.internal:0.0 <image_name>:dev
 ```
 
 ## 5. DevContainers in VS Code
@@ -126,7 +126,7 @@ Normally, without Dev Containers, you would:
 1. Work on your code locally on your computer (outside Docker).
 2. When ready to test, manually run your Docker image and mount your repository into the container like so:
 ```
-docker run -it -v /path/to/your/repo:/home/ros/your_repo <image_name>
+docker run -it -v /path/to/your/repo:/home/ros/your_repo <image_name>:dev
 ```
 This mounts your local repository folder into the Docker container so that changes you make are visible inside the container.
 
@@ -162,9 +162,10 @@ This creates a consistent, reproducible development environment that matches the
 	"name": "ROS Noetic Dev Container",
 	"build": {
 		"context": "..",
-		"dockerfile": "../Dockerfile"
+		"dockerfile": "../Dockerfile",
+		"target": "dev"
 	},
-	"workspaceFolder": "/catkin_ws/src/${localWorkspaceFolderBasename}",
+	"workspaceFolder": "/catkin_ws",
 	"remoteUser": "ros",
 	"mounts": [
 		"source=${localWorkspaceFolder},target=/catkin_ws/src/${localWorkspaceFolderBasename},type=bind,consistency=cached"
@@ -175,7 +176,7 @@ This creates a consistent, reproducible development environment that matches the
 		"--env", "QT_X11_NO_MITSHM=1",
 		"--volume", "/tmp/.X11-unix:/tmp/.X11-unix:rw"
 	],
-	"postCreateCommand": "sudo rosdep update",
+	"postCreateCommand": "rosdep update",
 	"customizations": {
 		"vscode": {
 			"extensions": [
