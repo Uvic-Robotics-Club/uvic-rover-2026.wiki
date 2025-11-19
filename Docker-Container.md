@@ -114,6 +114,7 @@ MAC also requires an external X server.
 ```
 xhost + 127.0.0.1
 ```
+*run the `xhost +localhost` command if you encounter the Authorization issue in docker container*
 
 4. Run the command in the MacOS terminal (not the XQuartz terminal)
 ```
