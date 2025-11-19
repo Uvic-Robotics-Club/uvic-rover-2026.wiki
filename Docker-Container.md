@@ -102,18 +102,34 @@ docker run -it -e DISPLAY=host.docker.internal:0.0 <image_name>:dev
 
 ### MAC
 
-MAC also requires an external X server. _(I don't have a MAC so this hasn't been tested)_
+MAC also requires an external X server.
 
 1. Install an X Server
     - [XQuartz](https://www.xquartz.org/)
 
-2. Start the XServer _(add images if anyone with a MAC attempts this)_
+2. Start the XServer and Open the XQuartz Terminal
+<img width="495" height="470" alt="xquartz_openup" src="https://github.com/user-attachments/assets/29d76ae3-adbe-4dd3-a35f-327093e9dbea" />
 
-3. Run the container with display access
+3. Run the container with display access in the XQuartz terminal opened up in step 2
 ```
 xhost + 127.0.0.1
+```
+
+4. Run the command in the MacOS terminal (not the XQuartz terminal)
+```
 docker run -it -e DISPLAY=host.docker.internal:0.0 <image_name>:dev
 ```
+
+5. To verify if the XQuartz works, do the following
+```
+sudo apt-get update
+sudo apt-get install -y x11-apps
+xeyes
+```
+
+If you can see the GUI window, then it means the XQuartz is correctly set up.
+
+<img width="229" height="205" alt="xeyes" src="https://github.com/user-attachments/assets/2687c9c1-d665-4465-a0da-5072da1b767d" />
 
 ## 5. DevContainers in VS Code
 
