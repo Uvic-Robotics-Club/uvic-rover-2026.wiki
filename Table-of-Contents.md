@@ -7,8 +7,12 @@
 - [New Member Onboarding](new-member-onboarding)
 - [Setup Ubuntu and ROS](setup-ubuntu-and-ros)
 
-### 3. Workflow Guides
+### 3. Technical Notes
+- [Docker](docker)
+- [Watchdog](watchdog)
+
+### 4. Workflow Guides
 - [Managing Dependencies](comprehensive-guide-to-managing-dependencies-in-the-uvic-rover-ros-package)
 
-### 4. Subsystems
+### 5. Subsystems
 - [ZED2i Camera](zed2i-camera)
