@@ -10,14 +10,14 @@ A Dockerfile defines the step-by-step instructions to build a Docker image, star
 In this repository, the Dockerfile starts with the Ubuntu 20.04 base image, installs all required tools and dependencies, and then sets up ROS Noetic (along with related ROS packages). Finally, it sources our ROS workspace so that when the container is launched, everything is ready to use. For example, after running the container, you can open its terminal and run `roscore` without any additional setup.
 
 **Key terminology:**
-- Docker image: A blueprint or snapshot of an environment.
-- Docker container: A running instance of that image (similar to a lightweight VM).
-- Dockerfile: A script that defines how the Docker image is built.
+- **Docker image:** A blueprint or snapshot of an environment.
+- **Docker container:** A running instance of that image (similar to a lightweight VM).
+- **Dockerfile:** A script that defines how the Docker image is built.
 
 # Why use Docker?
 Because containers are lightweight compared to VMs, they’re more efficient in terms of CPU, memory, and storage usage. Once set up, they’re also easier to reproduce, share, and deploy.
 In our project, Docker provides several advantages:
-- Compatibility: Run software or OS versions that might not be natively supported on your host machine.
-- Consistency: Standardize the build, test, and development environments to prevent dependency-related issues.
-- Portability: Easily move the same environment between different computers or to the rover’s onboard system.
-- Deployment: Simplify the process of pushing our system onto the rover by ensuring all dependencies are pre-installed and configured.
+- **Compatibility:** Run software or OS versions that might not be natively supported on your host machine.
+- **Consistency:** Standardize the build, test, and development environments to prevent dependency-related issues.
+- **Portability:** Easily move the same environment between different computers or to the rover’s onboard system.
+- **Deployment:** Simplify the process of pushing our system onto the rover by ensuring all dependencies are pre-installed and configured.
