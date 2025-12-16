@@ -2,8 +2,6 @@ Welcome to the uvic-rover-2026 wiki!
 
 To navigate the wiki, head to the [Table of Contents](table-of-contents).
 
-The sidebar on the right are quick links to important information.
-
 # Contact
 Reach the club directly at [uvic.robotics@gmail.com](mailto:uvic.robotics@gmail.com).
 
