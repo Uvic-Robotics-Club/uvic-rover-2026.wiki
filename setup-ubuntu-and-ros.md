@@ -6,7 +6,7 @@ _Note: Ubuntu needs to be installed prior to installing ROS._
 However there are other options shown below:
 - **Ubuntu 20.04 LTS in a Virtual Machine:** [Virtual Machine Setup](vm-setup)
 - **Ubuntu 20.04 LTS Docker Container:** [Docker Container Setup](docker-container-setup)
-- **Ubuntu 20.04 LTS running in WSL:**
+- **Ubuntu 20.04 LTS running in WSL**
 - **Ubuntu 20.04 LTS dual booting:** Follow the step-by-step tutorial -> https://www.youtube.com/watch?v=-iSAyiicyQY
 
 It is strongly recommended to run **Ubuntu on a virtual machine** or **Ubuntu with docker container** if you are not comfortable doing a Linux partition. Ubuntu in WSL is not recommended due to the inability to interface with USB ports and no available GUIs (that we know of).
