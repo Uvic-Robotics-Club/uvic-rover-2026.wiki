@@ -14,4 +14,10 @@
 - [Managing Dependencies](comprehensive-guide-to-managing-dependencies-in-the-uvic-rover-ros-package)
 
 ### 5. Subsystems
-- [ZED2i Camera](zed2i-camera)
+- [Drive System](drive-system)
+- [Arm Control System](arm-control-system)
+- [Perception System](perception-system)
+- [Odometry System](odometry-system)
+- [Communication System](communication-system)
+- [Autonomous System](autonomous-system)
+- [User Interface System](ui-system)
