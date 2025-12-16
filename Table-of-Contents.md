@@ -1,5 +1,3 @@
-# Table of Contents
-
 ### 1. Resources
 - [Software Requirements Specifications](software-requirements-specifications)
 
