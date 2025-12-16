@@ -1,5 +1,6 @@
 # UVic Rover
 - [Software Requirements Specifications](software-requirements-specifications)
+- [Table of Contents](table-of-contents)
 
 ### ROS and Dev Environment
 - [New Member Onboarding](new-member-onboarding)
