@@ -6,7 +6,7 @@
 - [New Member Onboarding](new-member-onboarding)
 - [Setup Ubuntu and ROS](setup-ubuntu-and-ros)
 
-### 3. Technical Notes
+### 3. Technical Notes (For Robotics Concepts)
 - [Docker](docker)
 - [Watchdog](watchdog)
 
