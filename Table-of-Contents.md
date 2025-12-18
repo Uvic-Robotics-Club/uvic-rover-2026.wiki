@@ -21,3 +21,6 @@
 - [Communication System](communication-system)
 - [Autonomous System](autonomous-system)
 - [User Interface System](ui-system)
+
+### 6. Resources
+- [Robotics Resources](https://github.com/RoseCityRobotics/robotics-resources)
