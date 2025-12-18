@@ -1,7 +1,14 @@
-## ROS Tutorials
-A great beginner resource can be found on the ROS website itself. Follow the link below to a Tutorials page that goes over the concepts explained above in more detail while also coding along. It is enough to only do the beginner level tutorials to understand ROS basics.
+_Note: The following resources will help to get started in learning about the tools needed when working on the UVic Rover Package._
 
-- https://wiki.ros.org/ROS/Tutorials
+#### Programming & Version Control
+
+#### ROS
+- [Introduction to ROS](ros-introduction)
+- [ROS Tutorials](ros-tutorials)
+
+#### System Diagram
+
+#### Robotics Concepts
 
 # Software System Diagram
 
