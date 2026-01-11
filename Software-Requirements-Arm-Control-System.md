@@ -31,7 +31,7 @@
 
 - **FR-1.2.3** HAL decouples controller logic from motor drivers (PWM/CAN/sim) via config.
 - **FR-1.2.4** On controller disconnect, neutralize all commands immediately.
-- **FR-1.2.5** Default mappings and modes defined in `arm.yaml` (see Appendix).
+- **FR-1.2.5** Default mappings and modes defined in `arm.yaml` (see Appendix A).
 
 ### FR-1.3 Inverse Kinematics (IK)
 - **FR-1.3.1** Support direct joint control and IK EE positioning.
