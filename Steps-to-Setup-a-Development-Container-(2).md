@@ -1,6 +1,6 @@
 # Steps to Setup a Development Container
 
->The following steps explain how to build a Docker container, enable graphics support (e.g., rviz) and set up DevContainers in VSCode for an easier >development workflow.
+The following steps explain how to build a Docker container, enable graphics support (e.g., rviz) and set up DevContainers in VSCode for an easier development workflow.
 
 **Note: Make sure you have cloned this repository onto your computer before proceeding.**
 
