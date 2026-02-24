@@ -22,7 +22,7 @@ Docker Documentation for Linux: [Docker Desktop Linux](https://docs.docker.com/d
 >Make sure **WSL2** is installed and enabled when prompted during setup.
 
 * Option B: To setup WSL Docker Engine **(recommended)**: [WSL Docker Engine](wsl-docker-engine-setup)
-
+> If you choose option B, do not continue following the instructions on this page, refer only to the linked page from this point forward.
 
 
 ### MAC
