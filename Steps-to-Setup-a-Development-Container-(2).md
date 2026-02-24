@@ -20,7 +20,7 @@ Docker Desktop Documentation for Linux: [Docker Desktop Linux](https://docs.dock
 
 Option A: To install Docker Desktop: [Docker Desktop Windows](https://docs.docker.com/desktop/setup/install/windows-install/)
 
-Option B: WSL Docker Engine **(recommended)**
+Option B: WSL Docker Engine **(recommended)**: [WSL Docker Engine]
 
 Make sure **WSL2** is installed and enabled when prompted during setup.
 
