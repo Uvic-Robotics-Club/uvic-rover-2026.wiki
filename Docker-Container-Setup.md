@@ -8,9 +8,7 @@ For additional information, I found this youtube playlist VERY helpful: https://
 
 ## 1. Install Docker
 
-Docker must be installed to build and run containers. This is vital for running the Dockerfile found in this repository. 
-
-Most users install Docker Desktop, which comes with a graphical interface to manage images and containers which is helpful for visualization and troubleshooting.
+Docker is required to build and run the devcontainer image defined by the repository’s Dockerfile. On Windows, Docker Desktop is the most common installation and works well for general container development. However, if you need USB serial devices (e.g., microcontrollers, sensors, and other devices showing up as /dev/ttyACM* or /dev/ttyUSB*) inside the container, we recommend running Docker Engine inside Ubuntu WSL instead of Docker Desktop. This keeps Docker hosted in a full Linux environment where serial devices are exposed reliably, avoiding common passthrough issues with the docker-desktop VM.
 
 ### Linux
 
