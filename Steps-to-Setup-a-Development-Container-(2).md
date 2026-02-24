@@ -14,11 +14,13 @@ Docker is required to build and run the devcontainer image defined by the reposi
 
 Installing Docker Desktop on Linux requires a few extra steps. Follow the official documentation (or any online resources) for your distribution.
 
-Docker Documentation for Linux: [Docker Desktop Linux](https://docs.docker.com/desktop/setup/install/linux/)
+Docker Desktop Documentation for Linux: [Docker Desktop Linux](https://docs.docker.com/desktop/setup/install/linux/)
 
 ### Windows
 
-To install Docker Desktop: [Docker Desktop Windows](https://docs.docker.com/desktop/setup/install/windows-install/)
+Option A: To install Docker Desktop: [Docker Desktop Windows](https://docs.docker.com/desktop/setup/install/windows-install/)
+
+Option B: WSL Docker Engine **(recommended)**
 
 Make sure **WSL2** is installed and enabled when prompted during setup.
 
