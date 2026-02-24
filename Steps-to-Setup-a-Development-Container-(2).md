@@ -10,7 +10,7 @@ For additional information, I found this youtube playlist VERY helpful: https://
 
 Docker must be installed to build and run containers. This is vital for running the Dockerfile found in this repository. 
 
-Most users install Docker Desktop, which comes with a graphical interface to manage images and containers which is helpful for visualization and troubleshooting.
+Most users install Docker Desktop, which comes with a graphical interface to manage images and containers which is helpful for visualization and troubleshooting, however if developing with USB devices, it's recommended to use Ubuntu’s Docker Engine inside WSL (not Docker Desktop). This avoids several recurring issues with USB serial access.
 
 ### Linux
 
