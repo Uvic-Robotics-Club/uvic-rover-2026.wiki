@@ -12,7 +12,7 @@ Docker is required to build and run the devcontainer image defined by the reposi
 
 ### Linux
 
-Installing Docker on Linux requires a few extra steps. Follow the official documentation (or any online resources) for your distribution.
+Installing Docker Desktop on Linux requires a few extra steps. Follow the official documentation (or any online resources) for your distribution.
 
 Docker Documentation for Linux: [Docker Desktop Linux](https://docs.docker.com/desktop/setup/install/linux/)
 
@@ -24,7 +24,7 @@ Make sure **WSL2** is installed and enabled when prompted during setup.
 
 ### MAC
 
-To install Docker: [Docker Desktop MAC](https://docs.docker.com/desktop/setup/install/mac-install/)
+To install Docker Desktop: [Docker Desktop MAC](https://docs.docker.com/desktop/setup/install/mac-install/)
 
 **_NOTE: I do not have a MAC, any MAC users that attempt this, please document any significant information._**
 
