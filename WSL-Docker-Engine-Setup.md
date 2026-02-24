@@ -287,7 +287,7 @@ sudo dockerd
 
 # Dev Container Files (Copy/Paste)
 This section includes the exact `devcontainer.json` and `Dockerfile` used in our working setup so readers can copy/paste them directly.
-> **Note (important for WSL Docker Engine):** remove the `DISPLAY=host.docker.internal:0.0` line from `runArgs`. With Docker running *inside* WSL, `host.docker.internal` is not the ---
+> **Note (important for WSL Docker Engine):** you can remove the `DISPLAY=host.docker.internal:0.0` line from `runArgs`. With Docker running *inside* WSL, `host.docker.internal` is not the same “Windows host” alias it is when you’re using Docker Desktop. Note: for now I keep it as is, as it doesn't seem to cause any issues---
 ## `.devcontainer/devcontainer.json`
 ```jsonc
 // For format details, see https://aka.ms/devcontainer.json.
