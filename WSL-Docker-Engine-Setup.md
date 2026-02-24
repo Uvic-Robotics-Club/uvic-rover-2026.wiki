@@ -206,6 +206,11 @@ Install and run **VcXsrv (XLaunch)** with:
 - Multiple windows
 - Start no client
 - Disable access control (checked)
+- In “Additional parameters for VcXsrv”, add:
+```bash
+-ac
+```
+
 Allow firewall prompts for **Private networks**.
 **IMPORTANT:** remove `DISPLAY=host.docker.internal:0.0` from `devcontainer.json` when using WSL
 Docker Engine.
