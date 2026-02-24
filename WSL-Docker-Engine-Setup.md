@@ -1,7 +1,7 @@
 # Docker Container Setup (Windows 11 + WSL2 Ubuntu 20.04)
 This page documents the complete, validated setup for running our ROS Noetic devcontainer on
 **Windows 11** using **Ubuntu 20.04 on WSL2**, with working **USB serial passthrough** and **GUI
-applications** (RViz, rqt_graph, rqt).
+applications** (e.g. RViz, rqt_graph, etc.).
 > **Key idea:** run **Docker Engine inside Ubuntu WSL** (not Docker Desktop). This keeps Docker
 > hosted in a full Linux environment so serial devices appear as `/dev/ttyACM*` or `/dev/ttyUSB*`
 > reliably, and it avoids common issues with the `docker-desktop` virtual machine.
