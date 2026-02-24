@@ -1,4 +1,4 @@
-# UVic Rover
+# UVic Rover 2026
 - [Home](home)
 - [Software Requirements Specifications](software-requirements-specifications)
 - [Table of Contents](table-of-contents)
