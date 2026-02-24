@@ -1,6 +1,6 @@
 # Steps to Setup a Development Container
 
-The following steps explain how to build a Docker container, enable graphics support (e.g., rviz) and set up DevContainers in VSCode for an easier development workflow.
+>The following steps explain how to build a Docker container, enable graphics support (e.g., rviz) and set up DevContainers in VSCode for an easier >development workflow.
 
 **Note: Make sure you have cloned this repository onto your computer before proceeding.**
 
@@ -21,7 +21,7 @@ Docker Documentation for Linux: [Docker Desktop Linux](https://docs.docker.com/d
 ### Windows
 
 To install Docker Desktop: [Docker Desktop Windows](https://docs.docker.com/desktop/setup/install/windows-install/)
->Make sure **WSL2** is installed and enabled when prompted during setup.
+Make sure **WSL2** is installed and enabled when prompted during setup.
 
 ### MAC
 
