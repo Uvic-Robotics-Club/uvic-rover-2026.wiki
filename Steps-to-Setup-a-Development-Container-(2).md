@@ -21,7 +21,7 @@ Docker Documentation for Linux: [Docker Desktop Linux](https://docs.docker.com/d
 ### Windows
 
 To install Docker Desktop: [Docker Desktop Windows](https://docs.docker.com/desktop/setup/install/windows-install/)
-Make sure **WSL2** is installed and enabled when prompted during setup.
+>Make sure **WSL2** is installed and enabled when prompted during setup.
 
 ### MAC
 
