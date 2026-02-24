@@ -1,6 +1,5 @@
 # UVic Rover 2026 Wiki
 - [Home](home)
-
 ### 1. Resources
 - [Software Requirements Specifications](software-requirements-specifications)
 - [CIRC 2026 Tasks](https://circ.cstag.ca/2026/tasks/)
