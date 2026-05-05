@@ -3,6 +3,8 @@
 # Layered Separation of Concerns
 Every movement system should be organized into five distinct layers, each with a single responsibility.
 
+<img width="600" height="70" alt="image" src="https://github.com/user-attachments/assets/96e9db4f-aa8c-4398-8bbc-a226ec82f49b" />
+
 ### 1. Input Source
 
 **What it does:** Reads raw signals from a controller, sensor, or planning algorithm and publishes them to a ROS topic — no logic applied.
