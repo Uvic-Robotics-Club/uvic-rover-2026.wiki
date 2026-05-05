@@ -9,6 +9,7 @@
 ### 3. Technical Notes (For Robotics Concepts & Tools)
 - [Docker](docker)
 - [Watchdog](watchdog)
+- [Ubiquiti Antenna Network](ubiquiti-antenna-network)
 
 ### 4. Workflow Guides
 - [Managing Dependencies](comprehensive-guide-to-managing-dependencies-in-the-uvic-rover-ros-package)
