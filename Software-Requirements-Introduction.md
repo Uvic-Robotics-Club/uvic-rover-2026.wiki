@@ -10,6 +10,11 @@ Team experience ranges from beginner to intermediate. The initial framework refe
 
 _As the system matures, a custom software architecture diagram specific to the UVic Rover will be produced._
 
+**A rudimentary, high level diagram is as follows:**
+ 
+<img width="602" height="761" alt="Software-Hardware-Diagram" src="https://github.com/user-attachments/assets/308ba33c-481a-40ce-894c-cc9d01266bde" />
+
+
 ## 1.3 System Overview
 Subsystems:
 - **Arm Control System** — 6-DOF arm control for manipulation tasks.
