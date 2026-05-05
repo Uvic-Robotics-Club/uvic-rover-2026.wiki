@@ -10,6 +10,7 @@
 - [Docker](docker)
 - [Watchdog](watchdog)
 - [Ubiquiti Antenna Network](ubiquiti-antenna-network)
+- [Software Architecture for Movement-Based Hardware Systems](software-architecture-for-movement-based-hardware-systems)
 
 ### 4. Workflow Guides
 - [Managing Dependencies](comprehensive-guide-to-managing-dependencies-in-the-uvic-rover-ros-package)
