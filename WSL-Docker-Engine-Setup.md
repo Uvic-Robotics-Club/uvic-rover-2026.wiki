@@ -285,6 +285,48 @@ sudo dockerd
 - Fix: ensure VcXsrv is running with Disable access control; set `DISPLAY` via `WIN_IP` from
  `/etc/resolv.conf`; test `xeyes` first.
 
+### F) `dockerd` still fails with `metadata.db` timeout
+
+Use this only if the normal Docker cleanup steps do not fix the issue.
+
+This is the “reset Docker storage” step. It deletes local Docker images, containers, volumes, and build cache inside Ubuntu WSL. It does **not** delete the rover repo or your source code.
+
+In Ubuntu WSL:
+
+```bash
+sudo pkill dockerd || true
+sudo pkill containerd || true
+
+sudo rm -rf /var/lib/docker
+sudo rm -rf /var/lib/containerd
+
+sudo rm -f /var/run/docker.sock /var/run/docker.pid
+sudo rm -f /run/containerd/containerd.sock
+```
+
+Then start Docker again.
+
+Terminal #1:
+
+```bash
+sudo dockerd
+```
+
+Leave this terminal open. It is running the Docker daemon.
+
+Terminal #2:
+
+```bash
+docker ps
+```
+
+If Docker is working correctly, `docker ps` should print the container table instead of a Docker connection error.
+
+After this, reopen VS Code from WSL and rebuild/reopen the dev container if needed:
+
+```bash
+code .
+```
 # Dev Container Files (Copy/Paste)
 This section includes the exact `devcontainer.json` and `Dockerfile` used in our working setup so readers can copy/paste them directly.
 > **Note (important for WSL Docker Engine):** you can remove the `DISPLAY=host.docker.internal:0.0` line from `runArgs`. With Docker running *inside* WSL, `host.docker.internal` is not the same “Windows host” alias it is when you’re using Docker Desktop. Note: for now I keep it as is, as it doesn't seem to cause any issues for this particular setup.
