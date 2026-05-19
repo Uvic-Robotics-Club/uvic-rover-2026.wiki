@@ -116,5 +116,23 @@ udevadm info --name=/dev/video0 --attribute-walk | grep -E "serial|idVendor|idPr
 
 Create `/etc/udev/rules.d/99-rover-cameras.rules`:
 ```
+# Front camera — matched by USB port path
+SUBSYSTEM=="video4linux", ATTR{idVendor}=="XXXX", ATTR{idProduct}=="YYYY", KERNELS=="1-1.2", SYMLINK+="video_front"
 
+# Left camera
+SUBSYSTEM=="video4linux", ATTR{idVendor}=="XXXX", ATTR{idProduct}=="YYYY", KERNELS=="1-1.3", SYMLINK+="video_left"
 ```
+
+Then reference `/dev/video_front` in your launch files instead of `/dev/video0`. This survives reboots and re-plug events.
+```
+# Apply rules without rebooting
+sudo udevadm control --reload-rules && sudo udevadm trigger
+```
+
+# 8. Latency Targets and Tuning
+
+Latency should never be too high. If latency is higher than expected, check:
+1. GStreamer queue depth - add `queue max-size-buffers=1 leaky=downstream` between pipeline elements to drop stale frames instead of buffering them.
+2. Encoder keyframe interval - `iframeinterval=15` (every 0.5s at 30fps) vs the default of 30 or 60.
+3. Remove OpenGL/Vulkan in pipelines (if they exist).
+4. USB capture latency - use `io_method=mmap` in `usb_cam` and avoid `io_method=read`.
