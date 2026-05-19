@@ -252,6 +252,17 @@ usbipd attach --wsl --busid <BUSID>
 ```bash
 sudo dockerd
 ```
+ **Quick check:** If `sudo dockerd` says something like `/var/run/docker.pid: process with PID ___ is still running`, Docker is probably already running in this WSL session. Check with:
+>
+> ```bash
+> docker ps
+> ```
+>
+> If that works, you do **not** need to start `dockerd` again. If it says it cannot connect to the Docker daemon, then start Docker with the aforementioned command, and if that doesn't work, refer to the troubleshooting guide for further steps:
+>
+> ```bash
+> sudo dockerd
+> ```
 6. Open repo in VS Code from Ubuntu and reopen in container:
 ```bash
 cd ~/repos/uvic-rover-2026
