@@ -45,7 +45,7 @@ export ROS_MASTER_URI=http://192.168.1.10:11311   # same — points at Jetson
 export ROS_IP=192.168.1.20                         # different — its own IP
 ```
 
-Add both blocks to the respective machine's `~/.bashrc` so they apply to every terminal session.
+Add both blocks to a `docker-compose.yml` so that on deployment, ROS_MASTER_URI and ROS_IP is already set.
 
 **How ROS networking actually works**
 
@@ -77,6 +77,8 @@ This is the most important configuration for reliable teleopration. Video stream
 **DSCP marking strategy**
 
 Mark packets at the IP layer using DSCP values. Most RF radios with QoS support will schedule higher-DSCP packets first.
+
+> Note: DSCP (Differentiated Services Code Point) is the specific mechanism for prioritizing packets. It's a 6-bit field in every IP packet header. Ensure the RF link should support it. Value 46 gets put in high priority in the queue.
 
 | Traffic | DSCP value | Hex | Priority |
 | ------- | ---------- | --- | -------- |
@@ -153,6 +155,8 @@ echo "net.ipv4.tcp_keepalive_time=10" | sudo tee -a /etc/sysctl.conf
 echo "net.ipv4.tcp_keepalive_intvl=5" | sudo tee -a /etc/sysctl.conf
 echo "net.ipv4.tcp_keepalive_probes=3" | sudo tee -a /etc/sysctl.conf
 ```
+
+> Note: The above tuning would need to be done directly onto the machine (AKA the Jetson) or in the `docker-compose.yml` file with `--privileged` or `--sysctl`.
 
 # 6. Controller Traffic (Xbox 360)
 The two XBox 360 controllers are read by the joy_node ROS package on the base station laptop and published to /joy. This traffic is:
