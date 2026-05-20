@@ -68,6 +68,8 @@ v4l2-ctl --device=/dev/video0 --list-formats-ext
 # 4. GStreamer Pipeline Architecture
 Run video outside of ROS transport for streaming over the RF link. ROS is not designed for high-bandwidth video - it will introduce buffering and latency. Use GStreamer directly over UDP between Jetson and the laptop, then republish into ROS on the laptop side if needed for display.
 
+The `gscam` ROS package is specifically designed for this: it wraps a GStreamer pipeline and publishes the output as a standard `sensor_msgs/Image` topic (for ROS). So ROS nodes essentially never know that GStreamer is being used.
+
 **AVOID OpenGL/Vulkan IN THE PIPELINE.**
 - This adds unpredictable frame latency due to GPU scheduling overhead. Keep the pipeline CPU-only.
 
@@ -135,4 +137,4 @@ Latency should never be too high. If latency is higher than expected, check:
 1. GStreamer queue depth - add `queue max-size-buffers=1 leaky=downstream` between pipeline elements to drop stale frames instead of buffering them.
 2. Encoder keyframe interval - `iframeinterval=15` (every 0.5s at 30fps) vs the default of 30 or 60.
 3. Remove OpenGL/Vulkan in pipelines (if they exist).
-4. USB capture latency - use `io_method=mmap` in `usb_cam` and avoid `io_method=read`.
+4. USB capture latency - use `io_method=mmap` in `usb_cam` and avoid `io_method=read`. Manipulate this in the actual Linux Kernel (Dockerfile).
