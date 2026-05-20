@@ -70,6 +70,8 @@ Run video outside of ROS transport for streaming over the RF link. ROS is not de
 
 The `gscam` ROS package is specifically designed for this: it wraps a GStreamer pipeline and publishes the output as a standard `sensor_msgs/Image` topic (for ROS). So ROS nodes essentially never know that GStreamer is being used.
 
+GStreamer is a libray that would need to be added into the package.xml file and installed in the Dockerfile.
+
 **AVOID OpenGL/Vulkan IN THE PIPELINE.**
 - This adds unpredictable frame latency due to GPU scheduling overhead. Keep the pipeline CPU-only.
 
