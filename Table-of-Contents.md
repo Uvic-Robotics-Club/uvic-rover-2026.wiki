@@ -5,6 +5,7 @@
 ### 2. Onboarding and Setup
 - [New Member Onboarding](new-member-onboarding)
 - [Setup Ubuntu and ROS](setup-ubuntu-and-ros)
+- [Setup Raspberry Pi with CAN HAT](setup-raspberry-pi-with-can-hat)
 
 ### 3. Technical Notes (For Robotics Concepts & Tools)
 - [Docker](docker)
