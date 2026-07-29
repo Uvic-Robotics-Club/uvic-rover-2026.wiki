@@ -42,11 +42,6 @@ Think of the catkin workspace as your project folder where all your robot’s co
 
 <img width="814" height="414" alt="image" src="https://github.com/user-attachments/assets/1fc3d3cb-e0fb-4418-be9c-5b725e04c6cc" />
 
-#### Master and roscore
-- The ROS Master manages communication between nodes.
-- Roscore starts the Master and other essential services (must be running before launching nodes).
-- Rosout is used for logging and debugging messages (like printf or console.log for ROS)
-
 #### Launch Files
 - A launch file is a script that starts multiple nodes at once.
 - Instead of running each node manually, you can configure them in one .launch file for convenience.
